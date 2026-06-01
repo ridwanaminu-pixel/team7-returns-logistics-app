@@ -1,10 +1,9 @@
-const express = require('express');
 const dotenv = require('dotenv');
+dotenv.config(); // ← MUST be first, before anything else
+
+const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
-
-// Load environment variables
-dotenv.config();
 
 // Connect to MongoDB
 connectDB();
@@ -35,7 +34,7 @@ app.use('/api/reports', reportRoutes);
 
 // Health check route
 app.get('/', (req, res) => {
-  res.json({ 
+  res.json({
     message: 'Team 7 Returns and Reverse-Logistics Management API',
     version: '1.0.0',
     status: 'running'
