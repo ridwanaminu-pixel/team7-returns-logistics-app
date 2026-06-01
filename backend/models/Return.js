@@ -49,11 +49,10 @@ const returnSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 // Auto-generate returnId before saving
-returnSchema.pre('save', function(next) {
+returnSchema.pre('save', async function () {
   if (!this.returnId) {
     this.returnId = 'RET-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
   }
-  next();
 });
 
 // Indexes for performance (per SRS NFR-Scalability)

@@ -1,21 +1,10 @@
 const express = require('express');
 const router = express.Router();
+const { getSummaryReport, getReturnsOverTime, getProcessingTimeReport } = require('../controllers/reportController');
+const { protect, isAdmin } = require('../middleware/authMiddleware');
 
-// FR5: Reporting & Analytics
-
-// GET /api/reports/returns - Return analytics dashboard (volumetric analysis)
-router.get('/returns', (req, res) => {
-  res.json({ message: 'Returns analytics report endpoint - controller pending' });
-});
-
-// GET /api/reports/costs - Reverse logistics cost report (cost apportionment)
-router.get('/costs', (req, res) => {
-  res.json({ message: 'Costs report endpoint - controller pending' });
-});
-
-// GET /api/reports/warehouse - Warehouse activity report
-router.get('/warehouse', (req, res) => {
-  res.json({ message: 'Warehouse activity report endpoint - controller pending' });
-});
+router.get('/summary', protect, isAdmin, getSummaryReport);
+router.get('/returns-over-time', protect, isAdmin, getReturnsOverTime);
+router.get('/processing-time', protect, isAdmin, getProcessingTimeReport);
 
 module.exports = router;

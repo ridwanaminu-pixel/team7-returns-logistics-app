@@ -1,16 +1,13 @@
 const express = require('express');
 const router = express.Router();
+const { getInventory, getInventoryById, createInventoryItem, updateInventoryItem, processDisposition, deleteInventoryItem } = require('../controllers/inventoryController');
+const { protect, isAdmin, isAdminOrWarehouse } = require('../middleware/authMiddleware');
 
-// FR4: Inventory Management
-
-// GET /api/inventory - Get all inventory data
-router.get('/', (req, res) => {
-  res.json({ message: 'Get inventory endpoint - controller pending' });
-});
-
-// PUT /api/inventory/:id - Update inventory quantities (warehouse disposition)
-router.put('/:id', (req, res) => {
-  res.json({ message: 'Update inventory endpoint - controller pending' });
-});
+router.get('/', protect, isAdminOrWarehouse, getInventory);
+router.get('/:id', protect, isAdminOrWarehouse, getInventoryById);
+router.post('/', protect, isAdminOrWarehouse, createInventoryItem);
+router.patch('/:id', protect, isAdminOrWarehouse, updateInventoryItem);
+router.patch('/:id/disposition', protect, isAdminOrWarehouse, processDisposition);
+router.delete('/:id', protect, isAdmin, deleteInventoryItem);
 
 module.exports = router;

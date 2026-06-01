@@ -45,12 +45,11 @@ const shipmentTrackingSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 // Auto-generate trackingId before saving
-shipmentTrackingSchema.pre('save', function(next) {
+shipmentTrackingSchema.pre('save', async function () {
   if (!this.trackingId) {
     this.trackingId = 'TRK-' + Date.now() + '-' + Math.floor(Math.random() * 10000);
   }
   this.lastUpdated = Date.now();
-  next();
 });
 
 shipmentTrackingSchema.index({ trackingId: 1 });
